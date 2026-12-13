@@ -34,6 +34,52 @@
   #bar.collapsed{ display:none; }
   #showBar{ position:absolute; top:6px; left:8px; z-index:60; display:none;
     width:52px; height:36px; min-height:36px; font-size:14px; }
+  /* ---- top bar styled as the control panel of an electric piano ---- */
+  #bar{
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, rgba(0,0,0,0) 1px 3px),
+      linear-gradient(180deg, #34353a 0, #232428 12%, #17181b 60%, #0b0b0d 100%);
+    border-bottom:0; padding:9px 12px 11px; gap:9px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -3px 0 #050505, inset 0 -4px 0 #b9975a, inset 0 -5px 0 #5c4a26;
+  }
+  #bar .btn, #bar .hstep, #bar .seg button{
+    position:relative; border:1px solid #060607; border-radius:7px; color:#ecebe6;
+    background:linear-gradient(180deg, #56575d 0, #3b3c41 45%, #2a2b2f 100%);
+    box-shadow: 0 3px 0 #08080a, 0 5px 6px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 3px rgba(0,0,0,.35);
+    min-height:44px; text-shadow:0 1px 0 rgba(0,0,0,.6); transition:transform .04s, box-shadow .04s;
+  }
+  #bar .btn:active, #bar .hstep:active, #bar .seg button:active{
+    transform:translateY(2px); box-shadow: 0 1px 0 #08080a, 0 2px 3px rgba(0,0,0,.5), inset 0 2px 4px rgba(0,0,0,.45); }
+  #bar .seg{ border:0; overflow:visible; gap:5px; border-radius:0; }
+  /* indicator lamps on the switches that have an on/off state */
+  #bar .seg button, #bar #cmpBtn, #bar #holdBtn, #bar #metroBtn{ padding-top:15px; padding-bottom:5px; }
+  #bar .seg button::before, #bar #cmpBtn::before, #bar #holdBtn::before, #bar #metroBtn::before{
+    content:""; position:absolute; top:5px; left:50%; width:16px; height:5px; margin-left:-8px; border-radius:3px;
+    background:#3a2320; box-shadow: inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.08); }
+  #bar .seg button.on, #bar .btn.on, #bar .btn.on.warm{
+    background:linear-gradient(180deg, #4b4c52 0, #34353a 45%, #25262a 100%); color:#fff; border-color:#060607;
+    box-shadow: 0 2px 0 #08080a, 0 4px 5px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 3px rgba(0,0,0,.35); }
+  #bar .seg button.on::before{ background:#5dffb5; box-shadow:0 0 7px 2px rgba(77,208,167,.85), inset 0 0 1px #fff; }
+  #bar #cmpBtn.on::before{ background:#5dffb5; box-shadow:0 0 7px 2px rgba(77,208,167,.85), inset 0 0 1px #fff; }
+  #bar #holdBtn.on::before{ background:#ffb347; box-shadow:0 0 7px 2px rgba(240,160,75,.9), inset 0 0 1px #fff; }
+  #bar #metroBtn.on::before{ background:#ff5a4a; box-shadow:0 0 7px 2px rgba(255,80,60,.9), inset 0 0 1px #fff; }
+  #bar .seg button{ color:#b9b8b2; }
+  /* tempo read-out as a small LCD */
+  #bar .numin{
+    background:linear-gradient(180deg,#0a1a12,#10281b); color:#8dffc0; border:1px solid #000; border-radius:5px;
+    font-family:"DSEG7 Classic","Courier New",ui-monospace,monospace; font-weight:700; letter-spacing:.06em;
+    text-shadow:0 0 6px rgba(120,255,180,.75);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.9), inset 0 0 0 2px #1b1c1f, 0 1px 0 rgba(255,255,255,.12); }
+  #bar .unit{ color:#b9975a; letter-spacing:.08em; }
+  #bar .sep{ background:#000; box-shadow:1px 0 0 rgba(255,255,255,.09); }
+  #bar .metroDot{ background:#2a1512; box-shadow: inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.08); flex:0 0 auto; }
+  #bar .metroDot.beat{ background:#ffb347; box-shadow:0 0 9px 2px rgba(240,160,75,.9); }
+  #bar .metroDot.accent{ background:#5dffb5; box-shadow:0 0 10px 3px rgba(77,208,167,.9); }
+  /* brand lettering on the panel where there is room */
+  #bar .spacer{ display:flex; align-items:center; justify-content:center; overflow:hidden; min-width:0; }
+  #bar .spacer::after{ content:"HamoTune"; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-weight:700;
+    font-size:19px; letter-spacing:.05em; white-space:nowrap; color:#c9a965;
+    text-shadow:0 1px 0 rgba(0,0,0,.9), 0 -1px 0 rgba(255,255,255,.12); opacity:.9; padding:0 10px; }
   .sep{ flex:0 0 auto; width:1px; height:34px; background:var(--line); }
   .spacer{ flex:1 1 auto; min-width:4px; }
   .hstep{ flex:0 0 auto; width:44px; height:44px; min-width:44px; border:1px solid var(--line);
